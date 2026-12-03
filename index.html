@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemáticas I · QYF 114 · Material del curso</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Source+Sans+3:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  CÓMO AGREGAR MATERIAL                                               ║
+║  Todo el contenido de la página está en el bloque  id="datos"  de    ║
+║  más abajo (formato JSON). No hay que tocar nada más.                ║
+║                                                                      ║
+║  • Nueva sesión: copia una entrada de "sesiones", cambia n, fecha,   ║
+║    título y la lista "docs".                                         ║
+║  • Nuevo documento: agrega un objeto a "docs":                       ║
+║      { "tipo": "apunte", "titulo": "…", "archivo": "U1/S02/x.pdf" }  ║
+║    Tipos: apunte, presentacion, taller, tgi, pauta, docente, latex,  ║
+║           esquema, guia, evaluacion, otro                            ║
+║    Agrega  "docente": true  a lo que NO deben ver los estudiantes.   ║
+║  • "archivo" puede ser una ruta (U1/S01/archivo.pdf) o un enlace     ║
+║    completo (https://drive.google.com/…).                            ║
+║  • Una sesión sin "docs" aparece como "Próximamente".                ║
+║  • Cuidado con las comas: cada elemento va separado por coma, pero   ║
+║    el último de una lista no la lleva.                               ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<script id="datos" type="application/json">
+{
+  "config": {
+    "codigo": "QYF 114",
+    "curso": "Matemáticas I",
+    "carrera": "Química y Farmacia",
+    "anio": 2027,
+    "vista": "estudiante"
+  },
+  "general": [
+    {
+      "tipo": "esquema",
+      "titulo": "¿Cómo se organiza cada sesión? (PDF)",
+      "archivo": "General/esquema_sesion_QYF114.pdf"
+    },
+    {
+      "tipo": "esquema",
+      "titulo": "¿Cómo se organiza cada sesión? (imagen)",
+      "archivo": "General/esquema_sesion_QYF114.png"
+    }
+  ],
+  "unidades": [
+    {
+      "n": 1,
+      "titulo": "Números reales",
+      "sesiones": [
+        {
+          "n": "S0",
+          "clase": "sesion",
+          "fecha": "17/03",
+          "titulo": "Presentación del programa, introducción al curso y prueba de diagnóstico"
+        },
+        {
+          "n": "S1",
+          "clase": "sesion",
+          "fecha": "17/03",
+          "titulo": "Sistemas numéricos de los racionales y reales. Representación decimal. Operatoria",
+          "docs": [
+            {
+              "tipo": "apunte",
+              "titulo": "Apunte de la sesión",
+              "archivo": "U1/S01/QYF114_S01_numeros_racionales_reales.pdf"
+            }
+          ]
+        },
+        {
+          "n": "T1",
+          "clase": "taller",
+          "fecha": "20/03",
+          "titulo": "Taller 1: números racionales y reales",
+          "docs": [
+            {
+              "tipo": "taller",
+              "titulo": "Enunciado del taller",
+              "archivo": "U1/T01/QYF114_Taller1_racionales.pdf"
+            },
+            {
+              "tipo": "tgi",
+              "titulo": "TGI: ingreso de respuestas del grupo",
+              "archivo": "U1/T01/QYF114_TGI_Taller1_racionales.html"
+            }
+          ]
+        },
+        {
+          "n": "S2",
+          "clase": "sesion",
+          "fecha": "24/03",
+          "titulo": "Radicales y potencias con exponentes racionales. Logaritmos: definición y propiedades"
+        },
+        {
+          "n": "T2",
+          "clase": "taller",
+          "fecha": "27/03",
+          "titulo": "Taller 2"
+        },
+        {
+          "n": "S3",
+          "clase": "sesion",
+          "fecha": "31/03",
+          "titulo": "Expresiones algebraicas: formas polinomial y racional. Factorización. Ecuaciones polinomiales, racionales y radicales"
+        },
+        {
+          "n": "T3",
+          "clase": "taller",
+          "fecha": "03/04",
+          "titulo": "Taller 3"
+        },
+        {
+          "n": "S4",
+          "clase": "sesion",
+          "fecha": "07/04",
+          "titulo": "Orden en los reales. Intervalos. Desigualdades. Resolución gráfica de ecuaciones e inecuaciones"
+        },
+        {
+          "n": "T4",
+          "clase": "taller",
+          "fecha": "10/04",
+          "titulo": "Taller 4"
+        },
+        {
+          "n": "C",
+          "clase": "consulta",
+          "fecha": "14/04",
+          "titulo": "Consultas generales"
+        },
+        {
+          "n": "E1",
+          "clase": "evaluacion",
+          "fecha": "17/04",
+          "titulo": "Evaluación Unidad 1"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{--blue:#1a3a5c;--gold:#c8a84b;--dark:#0d1f30;--light:#e8eef4;--green:#2d6a4f;--greenl:#d8f3dc;
+  --red:#8b1a1a;--redl:#fdecea;--violet:#5b2a86;--violetl:#f1e9f8;--orange:#7b3f00;--orangel:#fff3e0;
+  --text:#1a1a2e;--muted:#4a5568;--border:#d1dbe8;--bg:#f7f9fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:'Source Sans 3',sans-serif;color:var(--text);line-height:1.45}
+a{color:inherit}
+/* Encabezado */
+.hero{background:linear-gradient(120deg,var(--blue),var(--dark));color:#fff;padding:26px 28px 22px}
+.hero .in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.hero .tag{color:var(--gold);font-weight:700;letter-spacing:.1em;font-size:.8rem;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;margin:4px 0 2px;font-size:2rem}
+.hero p{margin:0;opacity:.85}
+.vista{font-size:.8rem;font-weight:700;border-radius:20px;padding:4px 12px;background:var(--violet);color:#fff}
+.vista.est{background:var(--green)}
+/* Barra de herramientas */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.bar .in{max-width:1100px;margin:0 auto;padding:10px 28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:220px;padding:9px 14px;border:1px solid var(--border);border-radius:10px;font:1rem 'Source Sans 3'}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:#fff;border-radius:20px;padding:5px 11px;font:600 .82rem 'Source Sans 3';cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn{border:none;border-radius:10px;padding:8px 14px;font:600 .85rem 'Source Sans 3';cursor:pointer;background:var(--gold);color:var(--dark)}
+.btn.ghost{background:#fff;border:1px solid var(--blue);color:var(--blue)}
+main{max-width:1100px;margin:0 auto;padding:20px 28px 40px}
+/* Próxima clase */
+.next{background:#fffbea;border:2px solid var(--gold);border-radius:14px;padding:14px 18px;margin-bottom:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.next .lab{font-weight:700;color:#7b5a00;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.next .tt{font-family:'Playfair Display',serif;color:var(--blue);font-size:1.25rem}
+.next .docs{margin-left:auto}
+/* Unidades */
+.unit{background:#fff;border:1px solid var(--border);border-radius:16px;margin-bottom:18px;overflow:hidden}
+.unit>summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;align-items:center;gap:12px;background:var(--light)}
+.unit>summary::-webkit-details-marker{display:none}
+.unit>summary .u{background:var(--blue);color:#fff;font-weight:700;border-radius:8px;padding:2px 10px}
+.unit>summary h2{font-family:'Playfair Display',serif;color:var(--blue);margin:0;font-size:1.35rem}
+.unit>summary .cnt{margin-left:auto;color:var(--muted);font-size:.85rem}
+.unit>summary .car{transition:transform .2s;color:var(--blue)}
+.unit[open]>summary .car{transform:rotate(90deg)}
+.list{padding:8px 20px 16px}
+/* Sesiones */
+.ses{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--border)}
+.ses:last-child{border-bottom:none}
+.when{text-align:center}
+.when .code{display:block;font-weight:700;border-radius:8px;padding:3px 0;color:#fff;background:var(--blue)}
+.when .date{display:block;font-size:.82rem;color:var(--muted);margin-top:3px}
+.ses.taller .code{background:var(--green)} .ses.evaluacion .code{background:var(--red)} .ses.consulta .code{background:#6b7280}
+.ses .title{font-weight:600;margin-bottom:6px}
+.ses .soon{display:inline-block;font-size:.78rem;color:var(--muted);background:#eef1f5;border-radius:20px;padding:2px 10px}
+.ses.hoy{background:linear-gradient(90deg,#fffbea,transparent);border-radius:10px}
+.flag{font-size:.72rem;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:8px;background:var(--gold);color:var(--dark);vertical-align:middle}
+/* Documentos */
+.docs{display:flex;flex-wrap:wrap;gap:8px}
+.doc{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border:1px solid var(--border);border-radius:10px;padding:6px 11px;font-size:.88rem;background:#fff;transition:transform .12s,box-shadow .12s}
+.doc:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.doc .i{font-size:1.05rem}
+.doc .f{font-size:.68rem;font-weight:700;border-radius:6px;padding:0 5px;background:#eef1f5;color:var(--muted)}
+.doc.docente{border-style:dashed;border-color:var(--violet);background:var(--violetl)}
+.doc.docente .lock{font-size:.72rem;color:var(--violet);font-weight:700}
+.t-apunte{border-left:4px solid var(--blue)} .t-presentacion{border-left:4px solid var(--gold)}
+.t-taller{border-left:4px solid var(--green)} .t-tgi{border-left:4px solid #2563eb}
+.t-pauta,.t-docente,.t-latex{border-left:4px solid var(--violet)} .t-esquema{border-left:4px solid var(--orange)}
+.t-evaluacion{border-left:4px solid var(--red)}
+.empty{color:var(--muted);text-align:center;padding:30px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:18px;border-top:1px solid var(--border)}
+@media (max-width:640px){.ses{grid-template-columns:60px 1fr}.hero h1{font-size:1.5rem}main,.bar .in{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="tag" id="tag"></div>
+    <h1 id="h1"></h1>
+    <p>Todo el material del curso, ordenado por unidad y por sesión.</p>
+  </div>
+  <span class="vista" id="vista"></span>
+</div></header>
+
+<div class="bar"><div class="in">
+  <input class="search" id="q" type="search" placeholder="🔎 Buscar (ej.: decimales, taller, pauta…)">
+  <div class="chips" id="chips"></div>
+  <button class="btn ghost" id="toggleAll">Expandir todo</button>
+  <button class="btn" id="export" title="Descarga una copia de esta página sin los documentos docentes">⬇ Versión para estudiantes</button>
+</div></div>
+
+<main>
+  <div id="next"></div>
+  <div id="general"></div>
+  <div id="units"></div>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const RAW = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;   // copia limpia para exportar
+const D = JSON.parse(document.getElementById('datos').textContent);
+const C = D.config, DOCENTE = C.vista !== 'estudiante';
+
+const TIPOS = {
+  apunte:{i:'📄',n:'Apuntes'}, presentacion:{i:'🖥️',n:'Presentaciones'}, taller:{i:'👥',n:'Talleres'},
+  tgi:{i:'⚡',n:'TGI'}, guia:{i:'📝',n:'Guías'}, evaluacion:{i:'🏁',n:'Evaluaciones'}, esquema:{i:'🗺️',n:'Esquemas'},
+  pauta:{i:'🔑',n:'Pautas'}, docente:{i:'🎓',n:'Docente'}, latex:{i:'🧾',n:'LaTeX'}, otro:{i:'📎',n:'Otros'}
+};
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = a => { const m=(a||'').split('?')[0].match(/\.([a-z0-9]+)$/i); return a&&a.startsWith('http')&&!m?'WEB':(m?m[1].toUpperCase():''); };
+const visibles = docs => (docs||[]).filter(d=>DOCENTE||!d.docente);
+let filtro='todos', texto='';
+
+/* ── Fechas: “hoy” y “próxima clase” ── */
+function fecha(dm){ const [d,m]=(dm||'').split('/').map(Number); return d&&m? new Date(C.anio,m-1,d):null; }
+const HOY = new Date(); HOY.setHours(0,0,0,0);
+function proxima(){
+  let best=null;
+  D.unidades.forEach(u=>u.sesiones.forEach(s=>{ const f=fecha(s.fecha); if(f&&f>=HOY&&(!best||f<best.f)) best={s,u,f}; }));
+  return best;
+}
+
+function docHTML(d){
+  const t=TIPOS[d.tipo]||TIPOS.otro, f=fmt(d.archivo);
+  return `<a class="doc t-${esc(d.tipo)} ${d.docente?'docente':''}" href="${esc(d.archivo)}" target="_blank" rel="noopener"
+    data-tipo="${esc(d.tipo)}"><span class="i">${t.i}</span>${esc(d.titulo)}${f?` <span class="f">${f}</span>`:''}${d.docente?' <span class="lock">🔒 docente</span>':''}</a>`;
+}
+function pasa(d,ctx){
+  if(filtro!=='todos' && d.tipo!==filtro) return false;
+  if(!texto) return true;
+  return (d.titulo+' '+d.tipo+' '+(ctx||'')).toLowerCase().includes(texto);
+}
+
+function render(){
+  const nx=proxima();
+  /* Próxima clase */
+  document.getElementById('next').innerHTML = nx&&!texto&&filtro==='todos' ? `<div class="next">
+    <div><div class="lab">${nx.f.getTime()===HOY.getTime()?'📍 Hoy':'⏭ Próxima clase'} · ${esc(nx.s.fecha)}</div>
+    <div class="tt">${esc(nx.s.n)} · ${esc(nx.s.titulo)}</div><div class="lab" style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">Unidad ${nx.u.n}: ${esc(nx.u.titulo)}</div></div>
+    <div class="docs">${visibles(nx.s.docs).map(docHTML).join('')||'<span class="soon">Material próximamente</span>'}</div></div>` : '';
+  /* Material general */
+  const g=visibles(D.general).filter(d=>pasa(d,'general'));
+  document.getElementById('general').innerHTML = g.length ? `<details class="unit" open><summary><span class="u">★</span><h2>Material general del curso</h2><span class="cnt">${g.length} documento${g.length>1?'s':''}</span><span class="car">▶</span></summary>
+    <div class="list"><div class="docs" style="padding:10px 0">${g.map(docHTML).join('')}</div></div></details>` : '';
+  /* Unidades */
+  let total=0;
+  const html=D.unidades.map(u=>{
+    const filas=u.sesiones.map(s=>{
+      const ctx=`${s.n} ${s.titulo} unidad ${u.n} ${u.titulo}`;
+      const docs=visibles(s.docs).filter(d=>pasa(d,ctx)); total+=docs.length;
+      const sinFiltro=filtro==='todos'&&(!texto||ctx.toLowerCase().includes(texto));
+      if(!docs.length && !sinFiltro) return '';
+      const f=fecha(s.fecha), hoy=nx&&nx.s===s;
+      return `<div class="ses ${esc(s.clase)} ${hoy?'hoy':''}">
+        <div class="when"><span class="code">${esc(s.n)}</span><span class="date">${esc(s.fecha||'')}</span></div>
+        <div><div class="title">${esc(s.titulo)}${hoy?`<span class="flag">${f&&f.getTime()===HOY.getTime()?'HOY':'PRÓXIMA'}</span>`:''}</div>
+        <div class="docs">${docs.map(docHTML).join('') || (visibles(s.docs).length?'':'<span class="soon">Próximamente</span>')}</div></div></div>`;
+    }).join('');
+    if(!filas) return '';
+    const n=u.sesiones.reduce((a,s)=>a+visibles(s.docs).length,0);
+    return `<details class="unit" ${texto||filtro!=='todos'||u===(nx&&nx.u)||D.unidades.length===1?'open':''}>
+      <summary><span class="u">U${u.n}</span><h2>${esc(u.titulo)}</h2><span class="cnt">${n} documento${n!==1?'s':''}</span><span class="car">▶</span></summary>
+      <div class="list">${filas}</div></details>`;
+  }).join('');
+  document.getElementById('units').innerHTML = html || '<div class="empty">No hay documentos que coincidan con la búsqueda.</div>';
+}
+
+/* ── Filtros por tipo ── */
+function chips(){
+  const usados=new Set();
+  [...visibles(D.general),...D.unidades.flatMap(u=>u.sesiones.flatMap(s=>visibles(s.docs)))].forEach(d=>usados.add(d.tipo));
+  const lista=['todos',...Object.keys(TIPOS).filter(t=>usados.has(t))];
+  document.getElementById('chips').innerHTML=lista.map(t=>`<button class="chip ${t===filtro?'on':''}" data-t="${t}">${t==='todos'?'Todos':TIPOS[t].i+' '+TIPOS[t].n}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filtro=c.dataset.t;chips();render();});
+}
+
+/* ── Exportar copia para estudiantes ── */
+function exportar(){
+  const d=JSON.parse(JSON.stringify(D));
+  d.config.vista='estudiante';
+  d.general=(d.general||[]).filter(x=>!x.docente);
+  d.unidades.forEach(u=>u.sesiones.forEach(s=>{ if(s.docs) s.docs=s.docs.filter(x=>!x.docente); }));
+  const json=JSON.stringify(d,null,2).replace(/<\//g,'<\\/');
+  const html=RAW.replace(/(<script id="datos" type="application\/json">)[\s\S]*?(<\/script>)/, `$1\n${json}\n$2`);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='index_estudiantes.html'; a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* ── Inicio ── */
+document.getElementById('tag').textContent=`${C.codigo} · ${C.carrera} · UCM`;
+document.getElementById('h1').textContent=`${C.curso} · Material del curso`;
+const v=document.getElementById('vista'); v.textContent=DOCENTE?'🎓 Vista docente':'👩‍🎓 Vista estudiantes'; if(!DOCENTE) v.classList.add('est');
+document.getElementById('foot').textContent=`${C.curso} · ${C.codigo} · Universidad Católica del Maule · Depto. de Matemática, Física y Estadística`;
+if(DOCENTE) document.getElementById('export').onclick=exportar; else document.getElementById('export').remove();
+document.getElementById('q').oninput=e=>{texto=e.target.value.trim().toLowerCase();render();};
+document.getElementById('toggleAll').onclick=e=>{const all=[...document.querySelectorAll('details.unit')];const abrir=all.some(x=>!x.open);all.forEach(x=>x.open=abrir);e.target.textContent=abrir?'Contraer todo':'Expandir todo';};
+chips(); render();
+</script></body></html>
